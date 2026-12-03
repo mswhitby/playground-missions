@@ -1,0 +1,18 @@
+# Prepared for an optional, explicitly approved, free hosted pilot.
+services:
+  - type: web
+    name: playground-missions
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm test && npm run check
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: PILOT_HOSTED
+        value: "1"
+      - key: MISSION_ACCESS_CODE
+        sync: false
